@@ -7,7 +7,7 @@ Cue lines, notes and comments are dropped; citation markers stay as [n]
 and link to the numbered source list. If timings.json exists, each section
 gets its timestamp (so readers can jump to it in the video).
 
-  python tools/make_transcript.py episodes/ep001-the-hat
+  python tools/make_transcript.py episodes/ep001-slug
 """
 import html
 import json

@@ -5,7 +5,8 @@ planning each new episode, so the lessons here shape the next script, style and 
 
 ## Lessons carried forward
 The running list of what to keep doing and what to change. Updated every week.
-- (none yet: first episode is Dec 2026)
+- Topics should be relatable and universal, not niche. Chris passed on "the hat" (an aperiodic tiling) for episode 1 for that reason (Dec 13, 2026).
+- Chris picks each week's topic from a list of 20 that Claude writes on Sunday.
 
 ---
 

@@ -16,6 +16,9 @@ they didn't have before, explained well enough that they could explain it to a f
   not verdicts about them.
 
 ## Topic rules
+- Relatable and universal first. Start from something everyone has felt or wondered
+  about (time, dreams, music, memory, choices), then go to the newest research. Avoid
+  topics that need specialist interest to care about (Chris, Dec 13).
 - Every topic is up for grabs, across all the fields above and the spaces between them.
 - Prefer things that are new (last 1 to 3 years), or old questions with a new answer.
 - Psychology and psychiatry: describe research and theories. Never diagnose a named living

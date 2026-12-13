@@ -9,7 +9,8 @@ script and code, and the tools that turn a recorded voiceover into a finished vi
 
 ## How a week works
 See [docs/weekly-cycle.md](docs/weekly-cycle.md). In short:
-Monday Claude researches and drafts, Tuesday Chris reviews the script, Wednesday Chris
+Sunday Claude writes 20 topic ideas and Chris picks one, Monday Claude researches and
+drafts, Tuesday Chris reviews the script, Wednesday Chris
 records, Wednesday/Thursday Claude builds everything else, Thursday Chris renders and
 watches, Friday Chris publishes. [TODO.md](TODO.md) always says what is next and whose it is.
 
@@ -24,15 +25,16 @@ watches, Friday Chris publishes. [TODO.md](TODO.md) always says what is next and
 | `docs/weekly-cycle.md` | The day-by-day rhythm |
 | `docs/style-log.md` | How the visual and music style evolves, episode by episode |
 | `docs/setup-mac.md` | One-time setup to render on a Mac |
-| `topics/backlog.md` | Topic ideas, ranked |
+| `topics/YYYY-MM-DD.md` | Each Sunday's list of 20 topic ideas, with Chris's pick |
+| `topics/backlog.md` | Ideas that carry over, ranked |
 | `episodes/_template/` | Copied for each new episode |
 | `episodes/epNNN-slug/` | One folder per episode: script, research, code, transcript PDF, packaging |
 | `tools/` | The pipeline (Python + ffmpeg, no paid services) |
 
 ## Build an episode
 ```
-python3 tools/build_episode.py episodes/ep001-the-hat --preview   # quick 480p check
-python3 tools/build_episode.py episodes/ep001-the-hat             # full 1080p + shorts
+python3 tools/build_episode.py episodes/ep001-slug --preview   # quick 480p check
+python3 tools/build_episode.py episodes/ep001-slug             # full 1080p + shorts
 ```
 Put the voiceover in `episodes/<episode>/audio/voice.wav` first. Audio and video files
 stay on your computer and are never committed (see `.gitignore`).

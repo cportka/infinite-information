@@ -1,12 +1,15 @@
 # Topic backlog
 
-Candidates, roughly ranked. Facts here are leads, not checked claims: each gets verified
+Every Sunday Claude writes a new dated list of 20 topic ideas (topics/YYYY-MM-DD.md)
+for Chris to pick from. Lists favor relatable, universal topics: things everyone has
+felt or wondered about, taken to the newest research. Ideas not picked land here and
+can come back. Candidates below, roughly ranked. Facts here are leads, not checked claims: each gets verified
 against its sources in Monday's research before it goes in a script.
 Mix of fields matters: try not to run two episodes in a row from the same one.
 
 | # | Working title | Field | The hook | Lead sources to check | Notes |
 |---|---|---|---|---|---|
-| 1 | The shape that never repeats ("the hat") | Math, art | One tile that covers the plane with no repeating pattern: a 60-year-old question answered, partly by a hobbyist | Smith, Myers, Kaplan & Goodman-Strauss, "An aperiodic monotile" (arXiv 2023; journal version to confirm) | **Proposed ep001.** Great visuals (tilings). |
+| 1 | The shape that never repeats ("the hat") | Math, art | One tile that covers the plane with no repeating pattern | Smith, Myers, Kaplan & Goodman-Strauss, "An aperiodic monotile" | Chris passed on Dec 13: not relatable enough as a lead topic. Could work as a segment inside a broader episode on patterns. |
 | 2 | The world as a mirror | Psychology | How leaders and public figures can externalize inner relationships onto the public stage, through trait theory, Rogers's self theory and social-cognitive theory | Cervone & Pervin, *Personality: Theory and Research*; Rogers; Bandura; Mischel | Chris's idea. Explain theories, use public figures only as careful illustrations from the public record; no diagnosing named living people. |
 | 3 | The universe grew up too fast | Physics, astronomy | JWST keeps finding bright, early galaxies; what that does and doesn't break | JWST early-galaxy papers 2023 to 2026 | Check the current state of the debate. |
 | 4 | Errors that fix themselves | Physics, computing | Quantum error correction crossing "below threshold" | Google Quantum AI, Nature (2024/25) | Keep it intuitive, no hype. |

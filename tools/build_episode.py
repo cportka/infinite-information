@@ -1,8 +1,8 @@
 """Build an episode from its folder in one command.
 
-  python tools/build_episode.py episodes/ep001-the-hat            # full 1080p
-  python tools/build_episode.py episodes/ep001-the-hat --preview  # fast 480p check
-  python tools/build_episode.py episodes/ep001-the-hat --align-only
+  python tools/build_episode.py episodes/ep001-slug            # full 1080p
+  python tools/build_episode.py episodes/ep001-slug --preview  # fast 480p check
+  python tools/build_episode.py episodes/ep001-slug --align-only
 
 Looks for the voiceover in <episode>/audio/ (voice.wav, voice.mp3, voice.m4a,
 voice.aif or the newest audio file there). Steps:
