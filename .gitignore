@@ -1,0 +1,24 @@
+# Media stays local (large, and unreleased until published)
+*.wav
+*.mp3
+*.m4a
+*.aif
+*.aiff
+*.flac
+*.mp4
+*.mov
+*.mkv
+*.png
+*.jpg
+!docs/**/*.png
+!episodes/*/thumbnails/*.jpg
+episodes/*/audio/*
+episodes/*/renders/*
+episodes/*/shorts/*
+!episodes/*/audio/.gitkeep
+!episodes/*/renders/.gitkeep
+!episodes/*/shorts/.gitkeep
+ii-selftest-*/
+__pycache__/
+.DS_Store
+.venv/
