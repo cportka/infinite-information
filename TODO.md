@@ -18,7 +18,7 @@ Single list of what's next. Newest week at the top. Who: **Chris** or **Claude**
 
 ### Claude
 - [x] Sun: write this week's 20 topic ideas (`topics/2026-12-13.md`).
-- [ ] Mon: research and draft a full script for each finalist (#1, #7, #13) in `episodes/candidates/` (one folder each: script.md, research/sources.md, research/fact-sheet.md), commit, tell Chris.
+- [x] Mon: research and draft a full script for each finalist (#1, #7, #13) in `episodes/candidates/` (one folder each: script.md, research/sources.md, research/fact-sheet.md), commit, tell Chris. Done Dec 14.
 - [ ] Mon, after Chris chooses: move the chosen one into `episodes/ep001-slug`, set style.json; the other two go to the backlog with their scripts.
 - [ ] Tue: apply script notes, re-check changed claims, mark approved, make the Drive folder Voiceover/ep001.
 - [ ] Wed: align the recording, build a preview, check it, write transcript Doc + PDF, packaging.md, shorts.md.
