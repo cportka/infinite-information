@@ -18,9 +18,9 @@ All graphs are computed from real data (prime counts, actual zeta zeros and valu
 | V5 | S2 | Complex plane; the critical strip 0 < Re s < 1 shades in; dashed line at 1/2; zeros appear as glowing points at their true heights | First zeros: 14.13, 21.02, 25.01, 30.42, 32.94, 37.59, 40.92, 43.33 ... (computed) |
 | V6 | S2 | ζ(1/2 + it) traced as a moving point making loops; each pass through the origin lights the matching zero on the line in V5 | ζ on the critical line for t from 0 to about 50 (computed) |
 | V7 | S3 | Zeros multiply into a dense column racing upward; counter climbs to 3,000,000,000,000 | First few hundred zeros, then a stylised stream |
-| V8 | S4 | Wall of Lean code scrolling too fast to read; line counter to 17,000,000; check marks appear one by one | Excerpts from the public Lean repo, blurred |
+| V8 | S4 | Wall of Lean code scrolling too fast to read; line counter to 17,000,000; check marks appear one by one | Illustrative Lean-style lines (not quoted from the proof), dimmed |
 | V9 | S5 | One wave per zero, x^(1/2)·cos(γ log x)-style wiggles, fading in and summing to the jagged error curve from V3 | Explicit formula with the first 20 to 50 zeros |
-| V10 | S5 | One zero slides off the line to the right; its wave grows like x^β, breaks out of the √x band and keeps climbing | Hypothetical zero at β = 0.6, shown as a "what if" in a different colour |
+| V10 | S5 | One zero slides off the line to the right; its wave grows like x^β, breaks out of the √x band and keeps climbing | Hypothetical zero sliding to β = 0.8 (exaggerated so the growth is visible), in red, labelled "what if?"; waves divided by √x so on-line zeros stay inside a flat band |
 | V11 | S6 | 184,756 as a tall bar; its prime factors drop out as blocks 2, 2, 11, 13, 17, 19; the blocks 11 to 19 glow | C(20,10) = 2²·11·13·17·19 |
 | V12 | S6 | Suitcase of fixed size; prime blocks pack in; too many and the lid won't close | Block sizes proportional to log p |
 | V13 | S7 | Clock with 7 positions; a curve touches zero at every hour, then flattens to show double and triple zeros | t⁷ − t over the integers mod 7 |
@@ -35,3 +35,15 @@ Notes
 - V10 is the only picture of something false (an off-line zero). It's drawn in a different colour and labelled "what if".
 - V17 and V18 are illustrations of the ideas, not literal pictures of the proofs' objects; the script says so in words.
 - Flashes (tiling, attractor, mandelbrot, moire) stay as short accents between visuals.
+
+## Status (Dec 14, 2026)
+All 19 visuals are built in `code/visuals.py` and run automatically in the build: each starts on
+the sentence after its `::visual` line. To look at one without audio:
+
+```
+python3 episodes/ep001-riemann-hypothesis/code/visuals.py --still V6 --at 0.6 --out v6.png
+python3 episodes/ep001-riemann-hypothesis/code/visuals.py --clip V9 --dur 12 --out v9.mp4
+```
+
+Render cost: the overlay adds about 90 ms per frame at 1080p in Claude's workspace, so the full
+build takes roughly 20 to 25 minutes longer than an episode without visuals. Previews (480p) are quick.

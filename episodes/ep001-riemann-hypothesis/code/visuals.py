@@ -506,11 +506,11 @@ def v11(c, u, tl, dur, al):
         kk = ease((u - 0.3 - i * 0.08) / 0.12)
         if kk <= 0:
             continue
-        x = 0.24 + (0.36 + i * 0.09 - 0.24) * kk
-        y = 0.5
+        x = 0.36 + i * 0.09
+        y = 0.25 + 0.25 * kk
         col = GOLD if f > 10 else DIM
-        c.rect(x - 0.035, y - 0.06, x + 0.035, y + 0.06, fill=col, a=al, fa=(0.85 if f > 10 else 0.4) * al)
-        c.text(x, y, str(f), 44, '#0b1026', al)
+        c.rect(x - 0.035, y - 0.06, x + 0.035, y + 0.06, fill=col, a=al * kk, fa=(0.85 if f > 10 else 0.4) * al * kk)
+        c.text(x, y, str(f), 44, '#0b1026', al * kk)
     k2 = ease((u - 0.85) / 0.12)
     c.text(0.62, 0.72, 'every prime between 10 and 20 divides it', 32, GOLD, al * k2)
 
