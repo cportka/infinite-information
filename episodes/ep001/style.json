@@ -1,9 +1,0 @@
-{
-  "_note": "Visual and music look for this episode. Change one or two things each week and log it in docs/style-log.md.",
-  "base": "flow",
-  "palette": ["#070b1f", "#1d2a6b", "#5b4bd6", "#c48ef7", "#f6e7ff"],
-  "speed": 0.6,
-  "grain": 0.01,
-  "flashes": ["tiling", "attractor", "mandelbrot", "moire"],
-  "music": {"key": "D", "mode": "lydian", "bpm": 52, "bright": 0.4, "level_db": -20}
-}

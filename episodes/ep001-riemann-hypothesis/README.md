@@ -1,6 +1,6 @@
-# Episode 001: (topic to be picked)
+# Episode 001: Proving the Riemann Hypothesis
 
-Status: **waiting for Chris's pick** from topics/2026-12-13.md. Once he picks, Claude renames this folder to ep001-slug and starts research. No script before the pick.
+Status: **script draft 2** (Dec 14, 2026). Chris chose this topic on Dec 14 from four candidates and asked for draft 2: S6 removed, S3 and S4 halved, the proof walkthrough expanded, and an animated visual for each step (see visuals.md). Next: Chris reads draft 2 (Tue), Claude builds the animations for the Wednesday preview.
 
 ## This week
 | Day | Who | What | Done |

@@ -6,8 +6,8 @@ Single list of what's next. Newest week at the top. Who: **Chris** or **Claude**
 
 ### Chris
 - [x] Sun: picked three finalists from `topics/2026-12-13.md`: #1 time speeds up as you get older, #7 do we all see the same colors, #13 people like you more than you think.
-- [ ] Mon: read the four candidate scripts and choose episode 001.
-- [ ] Tue: read the chosen script in `episodes/ep001-slug/script.md`, mark changes or approve.
+- [x] Mon: chose episode 001: Proving the Riemann Hypothesis (asked for draft 2 with proof visuals).
+- [ ] Tue: read draft 2 of `episodes/ep001-riemann-hypothesis/script.md`, mark changes or approve.
 - [ ] Wed: record the voiceover (see docs/voiceover-guide.md), upload `voice.wav` to Drive > Infinite Information > Voiceover > ep001.
 - [ ] Before Thu, once: Mac setup in docs/setup-mac.md (about 15 minutes) and run the self-test.
 - [ ] Before Fri, once: create the YouTube channel "Infinite Information" and verify it with your phone (needed for custom thumbnails and videos over 15 minutes). Later: advanced features verification (for chapters' full features, A/B testing, monetization).
@@ -20,7 +20,8 @@ Single list of what's next. Newest week at the top. Who: **Chris** or **Claude**
 - [x] Sun: write this week's 20 topic ideas (`topics/2026-12-13.md`).
 - [x] Mon: research and draft a full script for each finalist (#1, #7, #13) in `episodes/candidates/` (one folder each: script.md, research/sources.md, research/fact-sheet.md), commit, tell Chris. Done Dec 14.
 - [x] Mon: draft a fourth candidate, "Proving the Riemann Hypothesis" (Chris, Dec 14), in `episodes/candidates/riemann-hypothesis/`.
-- [ ] Mon, after Chris chooses: move the chosen one into `episodes/ep001-slug`, set style.json; the other two go to the backlog with their scripts.
+- [x] Mon: moved the chosen script to `episodes/ep001-riemann-hypothesis/`, wrote draft 2 (S6 removed, S3/S4 halved, proof walkthrough expanded) and visuals.md; the other three stay in candidates and the backlog.
+- [ ] Tue/Wed: build the animated proof visuals in visuals.md (graphs, zeros, waves, clocks, grids) so the Wednesday preview shows them.
 - [ ] Tue: apply script notes, re-check changed claims, mark approved, make the Drive folder Voiceover/ep001.
 - [ ] Wed: align the recording, build a preview, check it, write transcript Doc + PDF, packaging.md, shorts.md.
 - [ ] Thu: fix anything from Chris's notes.

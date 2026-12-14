@@ -13,11 +13,15 @@ This story is moving fast: re-check [6] to [11] before recording.
 8. Lean FRO & Mathlib Initiative. (2026, November 21). *Lean verification of the Riemann Hypothesis*. Lean Community Blog. https://leanprover-community.github.io/blog/posts/riemann-hypothesis/
 9. Rubinstein, M. O. (2026). *Alpöge/Claude proof of the Generalized Riemann Hypothesis* [Collected verification records and guides; last revised December 11, 2026]. University of Waterloo. https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/
 10. Rubinstein, M. O. (Ed.), with AI models. (2026). *The Alpöge–Claude proof of the Riemann hypothesis, explained for the Riemann zeta function* (Version 2, working draft, revised December 9, 2026). https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper_v2.pdf
-11. Clay Mathematics Institute. (2026, December 4). *Millennium Prize Problems update*. https://www.claymath.org/news/millennium-prize-problems-update/
+11. Clay Mathematics Institute. (2026, December 4). *Millennium Prize Problems update*. https://www.claymath.org/news/millennium-prize-problems-update/ (not cited in draft 2; kept for the status check before recording)
+12. OpenAI. (2026, December 11). *The extended Riemann hypothesis for Dedekind zeta functions* [Preprint]. OpenAI Math Release. https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf
+13. Leanprover Community. (2026). *riemann-hypothesis* [Lean formalization of Alpöge's proof; README and GUIDE.md]. GitHub. https://github.com/leanprover-community/riemann-hypothesis
+
+Read through [12]'s own description (originals not read): Stepanov, S. A. (1969), *Math. USSR-Izv. 3*, 1103–1114; Bombieri, E. (1974), Counting points on curves over finite fields, *Séminaire Bourbaki 1972/73*, Exp. 430.
 
 ## Checked but not used
 - Scientific American, "No, AI didn't just solve the thorniest problem in math": about the August 2026 zeros result [5], not the November proof. Its expert quotes (James Maynard) are about [5].
-- OpenAI's December 12, 2026 manuscripts claiming the Extended Riemann Hypothesis: reported by The Decoder only; too new and too thinly sourced to include.
+- OpenAI's preprint is now used directly ([12]), from the copy Chris linked. Press coverage of it (The Decoder) not used.
 - Nature news (Nov 2026) and the Washington Post story: pages wouldn't load here.
 - Smaller outlets and aggregator status pages (Nacionale, riemannhypothesissolved.com, kingy.ai and others): used only to find primary sources.
 - Wikipedia article on the proof: wouldn't load.

@@ -25,3 +25,9 @@ Mix of fields matters: try not to run two episodes in a row from the same one.
 ## Ideas inbox
 Add anything here, one line each. Claude sorts it into the table on Mondays.
 -
+
+## Drafted but not yet used (Dec 14, 2026)
+Full scripts with sources are in `episodes/candidates/`; re-check facts before using.
+- Why time speeds up as you get older (`episodes/candidates/why-time-speeds-up/`)
+- Do we all see the same colors? (`episodes/candidates/same-colors/`)
+- People like you more than you think (`episodes/candidates/liking-gap/`)
