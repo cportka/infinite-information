@@ -9,6 +9,8 @@ Script format (see docs/voiceover-guide.md):
 
 Lines starting with '#', '::' or '>' and HTML comments are not spoken.
 A '::flash <kind>' line attaches a flash to the next spoken sentence.
+A '::visual <id> | description' line starts that animated visual on the next spoken
+sentence (drawn by the episode's code/visuals.py; see episodes/ep001-*/visuals.md).
 Citation markers like [1] or [^2] are stripped from the spoken text.
 """
 import json
@@ -25,10 +27,11 @@ def parse(path):
     title = None
     sections = []
     pending_flash = None
+    pending_visual = None
     para = []
 
     def flush():
-        nonlocal para, pending_flash
+        nonlocal para, pending_flash, pending_visual
         if not para:
             return
         if not sections:
@@ -42,6 +45,9 @@ def parse(path):
             if pending_flash and i == 0:
                 item['flash'] = pending_flash
                 pending_flash = None
+            if pending_visual and i == 0:
+                item['visual'] = pending_visual
+                pending_visual = None
             sections[-1]['sentences'].append(item)
         para = []
 
@@ -59,6 +65,11 @@ def parse(path):
             flush()
             parts = line.split(maxsplit=1)
             pending_flash = parts[1].strip() if len(parts) > 1 else 'auto'
+            continue
+        if line.startswith('::visual'):
+            flush()
+            body = line[len('::visual'):].strip()
+            pending_visual = body.split('|')[0].strip() or None
             continue
         if not line or line.startswith('#') or line.startswith('::') or line.startswith('>'):
             flush()

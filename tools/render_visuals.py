@@ -14,13 +14,19 @@ detailed image. Kinds: mandelbrot, attractor, moire, tiling.
 
 Timing of flashes comes from timings.json (from align_voiceover.py).
 
+An episode can add its own animated visuals (graphs, diagrams) in code/visuals.py:
+a class Overlay(timings, w, h, style) whose frame(t) returns (rgb, alpha, dim) or None.
+load_overlay() finds it; the overlay is drawn on top, with the colour field dimmed under it.
+
 Usage:
   python tools/render_visuals.py --style style.json --timings timings.json \
       --out visuals.mp4 [--width 1920 --height 1080 --fps 24] [--start 0 --dur 30]
 """
 import argparse
+import importlib.util
 import json
 import math
+import os
 import subprocess
 import sys
 
@@ -176,7 +182,18 @@ def flash_alpha(t, at):
     return float(math.sin(math.pi * x) ** 2) * 0.85
 
 
-def render(style, timings, out, w, h, fps, start=0.0, dur=None, crf=20, seed=7, quiet=False):
+def load_overlay(ep, timings, w, h, style):
+    """The episode's animated visuals (code/visuals.py), or None if it has none."""
+    path = os.path.join(ep, 'code', 'visuals.py') if ep else None
+    if not path or not os.path.exists(path) or not (timings or {}).get('visuals'):
+        return None
+    spec = importlib.util.spec_from_file_location('episode_visuals', path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.Overlay(timings, w, h, style)
+
+
+def render(style, timings, out, w, h, fps, start=0.0, dur=None, crf=20, seed=7, quiet=False, overlay=None):
     total = timings.get('duration', 30.0) if timings else (dur or 30.0)
     if dur is None:
         dur = total - start
@@ -215,6 +232,12 @@ def render(style, timings, out, w, h, fps, start=0.0, dur=None, crf=20, seed=7, 
                     cache[i] = flash_image(kind, w, h, pal, seed + i)
                 img = cache[i]
                 a = a * (1 - al) + img * al
+        if overlay is not None:
+            ov = overlay.frame(t)
+            if ov is not None:
+                rgb, alpha, dim = ov
+                a = a * (1 - dim)
+                a = a * (1 - alpha) + rgb
         a = a * vig
         if grain > 0:
             a = a + g
@@ -236,10 +259,12 @@ def main():
     ap.add_argument('--fps', type=int, default=24)
     ap.add_argument('--start', type=float, default=0.0)
     ap.add_argument('--dur', type=float)
+    ap.add_argument('--episode', help='episode folder, to draw its code/visuals.py overlay')
     args = ap.parse_args()
     style = json.load(open(args.style))
     timings = json.load(open(args.timings)) if args.timings else None
-    render(style, timings, args.out, args.width, args.height, args.fps, args.start, args.dur)
+    ov = load_overlay(args.episode, timings, args.width, args.height, style)
+    render(style, timings, args.out, args.width, args.height, args.fps, args.start, args.dur, overlay=ov)
 
 
 if __name__ == '__main__':

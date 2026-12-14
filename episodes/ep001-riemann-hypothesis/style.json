@@ -1,6 +1,6 @@
 {
   "_note": "Visual and music look for this episode. Change one or two things each week and log it in docs/style-log.md.",
-  "base": "lissajous",
+  "base": "flow",
   "palette": [
     "#03060f",
     "#0c2340",
@@ -8,7 +8,7 @@
     "#e8c547",
     "#fdf6e3"
   ],
-  "speed": 0.6,
+  "speed": 0.45,
   "grain": 0.01,
   "flashes": [
     "mandelbrot",

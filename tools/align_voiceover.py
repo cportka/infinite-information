@@ -112,7 +112,7 @@ def align(script_path, audio_path, section_gap=1.2, noise_db=-38):
         cur = g[1]
     spans.append((cur, speech_end))
 
-    out_sections, captions, flashes = [], [], []
+    out_sections, captions, flashes, visuals = [], [], [], []
     for sec, (a, b) in zip(sections, spans):
         sents = sec['sentences']
         words = [max(1, len(s['text'].split())) for s in sents]
@@ -139,6 +139,9 @@ def align(script_path, audio_path, section_gap=1.2, noise_db=-38):
             if 'flash' in s:
                 item['flash'] = s['flash']
                 flashes.append({'kind': s['flash'], 'at': round(ts, 3), 'section': sec['id']})
+            if 'visual' in s:
+                item['visual'] = s['visual']
+                visuals.append({'id': s['visual'], 'at': round(ts, 3), 'section': sec['id']})
             out_sents.append(item)
             pieces = split_caption(s['text'])
             span = te - ts
@@ -155,7 +158,7 @@ def align(script_path, audio_path, section_gap=1.2, noise_db=-38):
         'title': parsed['title'], 'audio': os.path.basename(audio_path),
         'duration': round(total, 3), 'speech_start': round(speech_start, 3),
         'speech_end': round(speech_end, 3), 'sections': out_sections,
-        'flashes': flashes, 'warnings': warnings,
+        'flashes': flashes, 'visuals': visuals, 'warnings': warnings,
     }, captions
 
 

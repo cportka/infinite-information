@@ -71,7 +71,7 @@ def build(ep, voice=None, preview=False, align_only=False, skip_shorts=False):
     for w in timings['warnings']:
         print('WARNING:', w)
     print(f"  {len(timings['sections'])} sections, {len(caps)} captions, "
-          f"{len(timings['flashes'])} flashes, {timings['duration']:.1f}s")
+          f"{len(timings['flashes'])} flashes, {len(timings.get('visuals', []))} visuals, {timings['duration']:.1f}s")
     if align_only:
         return
 
@@ -84,7 +84,10 @@ def build(ep, voice=None, preview=False, align_only=False, skip_shorts=False):
     w, h = (854, 480) if preview else (1920, 1080)
     vis = os.path.join(ep, 'renders', 'visuals.mp4')
     step(f'Rendering visuals at {w}x{h}')
-    render_visuals.render(style, timings, vis, w, h, 24, crf=23 if preview else 20)
+    ov = render_visuals.load_overlay(ep, timings, w, h, style)
+    if ov is not None:
+        print(f"  with {len(timings['visuals'])} animated visuals from code/visuals.py")
+    render_visuals.render(style, timings, vis, w, h, 24, crf=23 if preview else 20, overlay=ov)
 
     out = os.path.join(ep, 'renders', 'preview.mp4' if preview else 'final.mp4')
     step('Mixing and exporting')

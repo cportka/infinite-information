@@ -20,7 +20,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from align_voiceover import fmt_srt  # noqa: E402
-from render_visuals import render  # noqa: E402
+from render_visuals import load_overlay, render  # noqa: E402
 
 MAX_LEN = 59.0
 
@@ -74,7 +74,8 @@ def make(ep, preview=False):
     made = []
     for name, a, b in clip_windows(os.path.join(ep, 'shorts.md'), timings):
         vis = os.path.join(outdir, f'{name}_visuals.mp4')
-        render(style, timings, vis, w, h, 30, start=a, dur=b - a, quiet=True)
+        ov = load_overlay(ep, timings, w, h, style)
+        render(style, timings, vis, w, h, 30, start=a, dur=b - a, quiet=True, overlay=ov)
         srt = os.path.join(outdir, f'{name}.srt')
         with open(srt, 'w', encoding='utf-8') as f:
             i = 1
