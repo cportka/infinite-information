@@ -12,6 +12,12 @@ import argparse
 import subprocess
 
 
+def _duration(path):
+    r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration',
+                        '-of', 'csv=p=0', path], capture_output=True, text=True, check=True)
+    return float(r.stdout.strip())
+
+
 def assemble(visuals, voice, music, out, captions=None, voice_offset=0.0, music_db=-20):
     delay_ms = int(voice_offset * 1000)
     fc = (
@@ -28,8 +34,10 @@ def assemble(visuals, voice, music, out, captions=None, voice_offset=0.0, music_
     cmd += ['-filter_complex', fc, '-map', '0:v', '-map', '[a]']
     if captions:
         cmd += ['-map', '3:s', '-c:s', 'mov_text', '-metadata:s:s:0', 'language=eng']
+    # length comes from the visuals; -shortest would also stop at the last
+    # caption, which cut off the last words and the music tail
     cmd += ['-c:v', 'copy', '-c:a', 'aac', '-b:a', '320k', '-ar', '48000',
-            '-shortest', '-movflags', '+faststart', out]
+            '-t', f'{_duration(visuals):.3f}', '-movflags', '+faststart', out]
     subprocess.run(cmd, check=True)
 
 
