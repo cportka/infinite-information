@@ -145,6 +145,36 @@ def ease(u):
     return u * u * (3 - 2 * u)
 
 
+
+# ---------------------------------------------------------------- typeset math
+# Formulas are rendered with matplotlib's mathtext (TeX syntax, Computer Modern
+# fonts, no LaTeX install needed) and cached as images.
+_MATH_CACHE = {}
+
+
+def math_image(tex, px, color):
+    key = (tex, px, color)
+    if key not in _MATH_CACHE:
+        import matplotlib
+        matplotlib.use('Agg')
+        from matplotlib.figure import Figure
+        from matplotlib.backends.backend_agg import FigureCanvasAgg
+        matplotlib.rcParams['mathtext.fontset'] = 'cm'
+        fig = Figure(figsize=(1, 1), dpi=100)
+        fig.patch.set_alpha(0)
+        FigureCanvasAgg(fig)
+        t = fig.text(0, 0, f'${tex}$', fontsize=px * 72 / 100, color=color)
+        fig.canvas.draw()
+        bb = t.get_window_extent(renderer=fig.canvas.get_renderer())
+        w, h = int(bb.width) + 8, int(bb.height) + 8
+        fig.set_size_inches(w / 100, h / 100)
+        t.set_position((4 / w, 4 / h - bb.y0 / h))
+        fig.canvas.draw()
+        buf = np.asarray(fig.canvas.buffer_rgba()).copy()
+        _MATH_CACHE[key] = Image.fromarray(buf, 'RGBA')
+    return _MATH_CACHE[key]
+
+
 class Canvas:
     def __init__(self, w, h, ss=2):
         self.W, self.H, self.ss = w, h, ss
@@ -190,6 +220,21 @@ class Canvas:
 
     def text(self, x, y, s, size=40, color=WHITE, a=1.0, anchor='mm'):
         self.d.text(self.P(x, y), s, font=self.font(size), fill=hexc(color, int(255 * a)), anchor=anchor)
+
+    def math(self, x, y, tex, size=48, color=WHITE, a=1.0, anchor='mm', max_w=0.92):
+        """Typeset formula centred (or anchored) at x, y; shrinks to fit max_w of the width."""
+        px = max(8, int(size * self.k))
+        img = math_image(tex, px, color)
+        lim = max_w * self.W * self.ss
+        if img.width > lim:
+            img = math_image(tex, max(8, int(px * lim / img.width)), color)
+        if a < 1.0:
+            r, g, b, al = img.split()
+            img = Image.merge('RGBA', (r, g, b, al.point(lambda v: int(v * max(0.0, a)))))
+        cx, cy = self.P(x, y)
+        ox = {'l': 0, 'm': img.width / 2, 'r': img.width}[anchor[0]]
+        self.img.alpha_composite(img, (int(cx - ox), int(cy - img.height / 2)))
+        return img.width / (self.W * self.ss)
 
     def dashed(self, p0, p1, color, width=2, dash=0.012, a=1.0):
         (x0, y0), (x1, y1) = p0, p1
@@ -323,19 +368,24 @@ def v3(c, u, tl, dur, al):
 
 
 def v4(c, u, tl, dur, al):
-    terms = ['1', '1/2^s', '1/3^s', '1/4^s', '1/5^s', '1/6^s', '1/7^s', '...']
-    k = ease(u / 0.45)
-    shown = int(k * len(terms) + 0.999)
-    s = 'ζ(s) = ' + ' + '.join(terms[:shown])
-    c.text(0.5, 0.38, s, 54, WHITE, al)
-    k2 = ease((u - 0.5) / 0.4)
+    # 1) the compact definition, 2) the sum written out term by term (it shrinks
+    # to fit as terms arrive), 3) Euler's product over the primes.
+    k0 = ease(u / 0.12)
+    c.math(0.5, 0.2, r'\zeta(s)\;=\;\sum_{n=1}^{\infty}\,\frac{1}{n^{s}}', 64, WHITE, al * k0)
+    k = ease((u - 0.1) / 0.4)
+    n = int(k * 7 + 0.999)
+    if n > 0:
+        terms = ['1'] + [r'\frac{1}{%d^{s}}' % m for m in range(2, 8)]
+        tex = ' + '.join(terms[:n]) + (r' + \cdots' if n >= 7 else '')
+        c.math(0.5, 0.45, r'=\; ' + tex, 56, TEAL, al)
+    k2 = ease((u - 0.55) / 0.35)
     if k2 > 0:
         primes = [2, 3, 5, 7, 11]
-        n = int(k2 * (len(primes) + 1) + 0.999)
-        parts = [f'1/(1 - {p}^-s)' for p in primes[:n]]
-        s2 = '= ' + ' × '.join(parts) + (' × ...' if n > len(primes) else '')
-        c.text(0.5, 0.58, s2, 44, GOLD, al * k2)
-        c.text(0.5, 0.7, 'one factor for every prime (Euler)', 32, DIM, al * k2)
+        m = int(k2 * (len(primes) + 1) + 0.999)
+        parts = [r'\frac{1}{1-%d^{-s}}' % p for p in primes[:m]]
+        tex = r'\cdot'.join(parts) + (r'\cdots' if m > len(primes) else '')
+        c.math(0.5, 0.68, r'=\; ' + tex, 52, GOLD, al * k2)
+        c.text(0.5, 0.86, 'one piece for every prime (Euler, 1737)', 32, DIM, al * k2)
 
 
 def plane(c, al, box=(0.3, 0.06, 0.7, 0.94), tmax=50):
@@ -564,10 +614,11 @@ def clock(c, al, cx, cy, R, hours, mult, u, show_curve=True):
 
 def v13(c, u, tl, dur, al):
     mult = 1 + int(min(2, 3 * ease((u - 0.35) / 0.6)))
-    clock(c, al, 0.5, 0.5, 0.28, 7, mult, ease(u / 0.35))
-    c.text(0.5, 0.08, 'a clock with 7 hours: t^7 − t is zero at every hour', 34, WHITE, al)
+    clock(c, al, 0.5, 0.56, 0.24, 7, mult, ease(u / 0.35))
+    c.text(0.5, 0.05, 'a clock with 7 hours', 34, WHITE, al)
+    c.math(0.5, 0.12, r't^{7} - t \equiv 0 \quad \mathrm{at\ every\ hour}', 40, WHITE, al)
     names = {1: 'zero once at each hour', 2: 'zero twice at each hour', 3: 'zero three times at each hour'}
-    c.text(0.5, 0.93, names[mult], 32, TEAL, al)
+    c.text(0.5, 0.95, names[mult], 32, TEAL, al)
 
 
 def v14(c, u, tl, dur, al):
@@ -592,12 +643,12 @@ def v15(c, u, tl, dur, al):
     gx0, gy0, cw, ch = 0.2, 0.2, 0.085, 0.1
     p = 3
     k = ease(u / 0.4)
-    heads = ['1', 't', 't^2', 't^3', 't^4', 't^5']
+    heads = ['1', 't', 't^{2}', 't^{3}', 't^{4}', 't^{5}']
     for j in range(cols):
-        c.text(gx0 + (j + 0.5) * cw, gy0 - 0.05, heads[j], 34, WHITE, al)
+        c.math(gx0 + (j + 0.5) * cw, gy0 - 0.05, heads[j], 38, WHITE, al)
     hl = ease((u - 0.45) / 0.3)
     for i in range(rows):
-        c.text(gx0 - 0.04, gy0 + (i + 0.5) * ch, f't = {i}', 28, DIM, al, 'rm')
+        c.math(gx0 - 0.04, gy0 + (i + 0.5) * ch, f't = {i}', 30, DIM, al, 'rm')
         for j in range(cols):
             if i * cols + j > k * rows * cols:
                 continue
@@ -609,7 +660,7 @@ def v15(c, u, tl, dur, al):
             shown = f'{v % p}' if hl > 0.5 else str(v)
             c.text(x + cw / 2, y + ch / 2, shown, 28, WHITE, al)
     c.text(0.84, 0.3, 'on the clock of 3:', 32, GOLD, al * hl)
-    c.text(0.84, 0.37, 'the t and t^3 columns', 32, GOLD, al * hl)
+    c.math(0.84, 0.37, r'\mathrm{the}\ t\ \mathrm{and}\ t^{3}\ \mathrm{columns}', 34, GOLD, al * hl)
     c.text(0.84, 0.44, 'are identical', 32, GOLD, al * hl)
     k3 = ease((u - 0.75) / 0.2)
     c.text(0.84, 0.6, 'so 3 divides', 32, WHITE, al * k3)

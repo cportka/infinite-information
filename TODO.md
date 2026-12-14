@@ -5,6 +5,7 @@ Single list of what's next. Newest week at the top. Who: **Chris** or **Claude**
 ## Week 1: Episode 001 (Mon Dec 14 to Fri Dec 18, 2026)
 
 ### Chris
+- [ ] Chris: record episode 1 from episodes/ep001-riemann-hypothesis/reading-script.md (only the spoken words; pause about 2 s at each "pause" line). Save as voice.wav in Drive > Infinite Information > Voiceover > ep001.
 - [x] Sun: picked three finalists from `topics/2026-12-13.md`: #1 time speeds up as you get older, #7 do we all see the same colors, #13 people like you more than you think.
 - [x] Mon: chose episode 001: Proving the Riemann Hypothesis (asked for draft 2 with proof visuals).
 - [ ] Tue: read draft 2 of `episodes/ep001-riemann-hypothesis/script.md`, mark changes or approve.

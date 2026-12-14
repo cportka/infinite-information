@@ -1,4 +1,4 @@
-# Fact sheet: Proving the Riemann Hypothesis (draft 2)
+# Fact sheet: Proving the Riemann Hypothesis (draft 3)
 
 Every factual claim in script.md, what it rests on, and what it was checked against.
 Checked by Claude, Dec 14, 2026. Status claims are as of this date: re-check before recording.
@@ -40,6 +40,18 @@ Checked by Claude, Dec 14, 2026. Status claims are as of this date: re-check bef
 | 33 | OpenAI preprint, December, very different route; claims ERH for every number field | [12] | Abstract, §1.1 | Yes |
 | 34 | Digits in the base of an extra prime; tensors (arrays with several indices); a Frobenius fact (b^m ≡ b mod q) builds in multiplicity | [12] | §1.2, (1.13)–(1.14), "arithmetic tensor geometry" | Yes, simplified |
 | 35 | Mathematicians still checking and learning to read both | [7], [12] | Quanta; OpenAI is a preprint | Yes |
+
+## Added for draft 3 (Dec 14, 2026)
+
+| # | Claim (as said in the script) | Source | Checked against | OK? |
+|---|---|---|---|---|
+| 36 | The smooth estimate was proved in 1896 | [2] | Clay page: Hadamard and de la Vallée Poussin, 1896 | Yes |
+| 37 | Up to a million there are 78,498 primes and the smooth curve is off by about 130 | computed | Sieve: π(10⁶) = 78,498; li(10⁶) ≈ 78,627.5 | Yes |
+| 38 | Euler found the product more than a century earlier | [1] | Euler product, 1737 (122 years before 1859) | Yes |
+| 39 | "More than two thirds" of zeros on the line | [5] | 67.2% > 66.7% | Yes |
+| 40 | Every zero that matters sits inside a narrow strip | [1] | Nontrivial zeros lie in 0 < Re s < 1 (proved) | Yes |
+| 41 | Determinant is never zero as long as the rows start from different numbers | [12] | Vandermonde: product of differences | Yes |
+| 42 | "The same thing happens for every small prime": primes smaller than the number of columns | [12] | OpenAI §1.2.2 | Yes, simplified |
 
 ## Wording to be careful with
 - "Both claiming the same summit": the script does not say the OpenAI proof is verified. It is a preprint.
