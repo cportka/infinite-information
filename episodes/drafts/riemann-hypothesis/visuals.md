@@ -45,8 +45,8 @@ All 19 visuals are built in `code/visuals.py` and run automatically in the build
 the sentence after its `::visual` line. To look at one without audio:
 
 ```
-python3 episodes/ep001-riemann-hypothesis/code/visuals.py --still V6 --at 0.6 --out v6.png
-python3 episodes/ep001-riemann-hypothesis/code/visuals.py --clip V9 --dur 12 --out v9.mp4
+python3 episodes/drafts/riemann-hypothesis/code/visuals.py --still V6 --at 0.6 --out v6.png
+python3 episodes/drafts/riemann-hypothesis/code/visuals.py --clip V9 --dur 12 --out v9.mp4
 ```
 
 Render cost: the overlay adds about 90 ms per frame at 1080p in Claude's workspace, so the full

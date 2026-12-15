@@ -1,7 +1,7 @@
 # Fact sheet: People like you more than you think
 
 Every factual claim in script.md, what it rests on, and what it was checked against.
-Checked by Claude, Dec 14, 2026.
+Checked by Claude, Dec 14, 2026. Draft 2 (Dec 15) uses the same claims in simpler words; rows 7 and 23 detail is no longer said aloud, and the lines below were added or reworded.
 
 | # | Claim (as said in the script) | Source | Checked against | OK? |
 |---|---|---|---|---|
@@ -36,3 +36,13 @@ Checked by Claude, Dec 14, 2026.
 - The gaps are modest on rating scales. Don't say "people like you twice as much as you think".
 - [2] is told from a reliable summary because the paper is paywalled. Chris may want to skim the abstract first.
 - The team-outcome links in [4] are correlations, not proof that the gap causes worse teamwork.
+
+## Draft 2 wording (Dec 15, 2026)
+| Line in draft 2 | Rests on | OK? |
+|---|---|---|
+| "Not every time, but on average" the replay is too harsh | [1] averages across studies | Yes |
+| Observers "could see the signs that people liked each other. The people in the chat couldn't." | Row 5 | Yes, simplified |
+| Shy people had the biggest gap | Row 13 | Yes |
+| 2025 study: "a similar link with social anxiety and low self-esteem" | Rows 14-15 | Yes, from the summary (paper paywalled) |
+| Commuters "picked sitting alone"; "the people who talked had the better commute" | Row 21 | Yes |
+| "It means most of us sell ourselves a little short" | Rows 4, 24 (average gap) | Yes, as a summary |
